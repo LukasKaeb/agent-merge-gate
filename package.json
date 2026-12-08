@@ -1,0 +1,12 @@
+{
+  "name": "agent-merge-gate",
+  "version": "0.1.0",
+  "description": "A merge gate for PRs written by coding agents: a second agent verifies the head SHA, the verdict travels as a GitHub commit status, and only LOW-risk PRs merge without a person.",
+  "type": "module",
+  "bin": { "merge-gate": "bin/merge-gate.mjs" },
+  "files": ["bin", "src", "prompts", "examples"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "keywords": ["claude-code", "ai-agents", "code-review", "merge", "github", "ci"],
+  "license": "MIT"
+}

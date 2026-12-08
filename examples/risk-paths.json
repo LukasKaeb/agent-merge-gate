@@ -1,0 +1,38 @@
+{
+  "risky": {
+    "gate": {
+      "reason": "The gate itself: loosening the rules loosens every later merge.",
+      "globs": [".merge-gate/**"]
+    },
+    "ci": {
+      "reason": "CI and repo settings: loosening them loosens every check.",
+      "globs": [".github/**"]
+    },
+    "agentGuidance": {
+      "reason": "Text that steers every agent.",
+      "globs": ["AGENTS.md", "CLAUDE.md", ".claude/**", ".cursor/**"]
+    },
+    "auth": {
+      "reason": "Sessions and sign-in: a defect opens every account.",
+      "globs": ["src/auth/**", "src/**/session*"]
+    },
+    "migrations": {
+      "reason": "Schema changes run against real data and are hard to undo.",
+      "globs": ["migrations/**", "db/migrations/**"]
+    },
+    "billing": {
+      "reason": "Money.",
+      "globs": ["src/billing/**", "src/**/stripe*"]
+    },
+    "dependencies": {
+      "reason": "New or changed packages run code in every build and on every machine.",
+      "globs": ["package.json", "package-lock.json", "pnpm-lock.yaml", "yarn.lock"]
+    }
+  },
+  "low": {
+    "topLevel": ["src", "test", "docs", "public"],
+    "rootFiles": ["README.md", "CHANGELOG.md"]
+  },
+  "tests": ["test/**", "**/*.test.*"],
+  "neverLow": ["gate", "ci", "auth", "migrations", "billing"]
+}

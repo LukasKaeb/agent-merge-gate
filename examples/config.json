@@ -1,0 +1,10 @@
+{
+  "baseBranch": "main",
+  "remote": "origin",
+  "statusContext": "merge-gate/verdict",
+  "rulesPath": ".merge-gate/risk-paths.json",
+  "checks": ["npm test"],
+  "verifier": { "command": null, "promptFile": null, "timeoutMinutes": 45 },
+  "autoMergeVariable": "MERGE_GATE_AUTO_MERGE",
+  "candidateMin": 20
+}
